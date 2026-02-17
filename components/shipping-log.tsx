@@ -13,6 +13,13 @@ const projects = [
     year: "2025",
   },
   {
+    name: "TYMR Digital",
+    url: "https://www.tymr.digital/",
+    description: "Track time, not complexity. One timer. Clean entries. Beautiful invoices. Built for freelancers who value focus over features.",
+    status: "Active",
+    year: "2026",
+  },
+  {
     name: "Am I Raining",
     url: "https://v0-weather-dashboard-pink.vercel.app",
     description: "Weather dashboard app",
@@ -52,7 +59,7 @@ const projects = [
     name: "UIforSaaS",
     url: "https://uiforsaas.dev",
     description: "Design systems for developers",
-    status: "Active",
+    status: "Sold",
     year: "2025",
   },
   {
@@ -131,6 +138,8 @@ export function ShippingLog() {
                         ? "text-green-600"
                         : project.status === "Open Source"
                           ? "text-blue-600"
+                          : project.status === "Sold"
+                            ? "text-orange-600"
                           : "text-muted-foreground"
                     }`}
                   >
