@@ -18,14 +18,14 @@ export function AgentFooter() {
   }
 
   return (
-    <footer className="pt-8 sm:pt-12 border-t border-foreground">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+    <footer className="pt-12 border-t border-border">
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-5">
           <a
             href="https://github.com/HustleCoding"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs sm:text-sm underline underline-offset-4 hover:text-muted-foreground"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             GitHub
           </a>
@@ -33,20 +33,20 @@ export function AgentFooter() {
             href="https://x.com/florin_dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs sm:text-sm underline underline-offset-4 hover:text-muted-foreground"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            X/Twitter
+            X / Twitter
           </a>
           <a
             href="mailto:florin.dobinciuc.dev@gmail.com"
-            className="font-mono text-xs sm:text-sm underline underline-offset-4 hover:text-muted-foreground"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             Email
           </a>
           <a
             href="/llms.txt"
             target="_blank"
-            className="font-mono text-xs sm:text-sm underline underline-offset-4 hover:text-muted-foreground"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             rel="noreferrer"
           >
             llms.txt
@@ -54,14 +54,12 @@ export function AgentFooter() {
         </div>
         <button
           onClick={handleCopy}
-          className="w-full sm:w-auto font-mono text-xs sm:text-sm px-4 py-2 border border-foreground hover:bg-foreground hover:text-background"
+          className="self-start text-xs px-3 py-1.5 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-secondary transition-colors"
         >
           {copied ? "Copied!" : "Copy for AI"}
         </button>
       </div>
-      <p className="font-mono text-[10px] sm:text-xs text-muted-foreground mt-4 sm:mt-6">
-        Machine-readable at /llms.txt
-      </p>
+      <p className="text-[10px] text-muted-foreground mt-6">Machine-readable at /llms.txt</p>
     </footer>
   )
 }

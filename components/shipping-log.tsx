@@ -71,87 +71,62 @@ const projects = [
   },
 ]
 
+function StatusPill({ status, links }: { status: string; links?: { label: string; url: string }[] }) {
+  if (links && links.length > 0) {
+    return (
+      <div className="flex gap-1.5">
+        {links.map((link) => (
+          <Link
+            key={link.label}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 hover:bg-sky-500/20 transition-colors"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
+    )
+  }
+
+  const styles: Record<string, string> = {
+    Active: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+    Building: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+    "Open Source": "bg-sky-500/10 text-sky-700 dark:text-sky-400",
+    Sold: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+    WIP: "bg-violet-500/10 text-violet-700 dark:text-violet-400",
+  }
+
+  return (
+    <span className={`text-xs px-2 py-0.5 rounded-full ${styles[status] ?? "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400"}`}>
+      {status}
+    </span>
+  )
+}
+
 export function ShippingLog() {
   return (
-    <div className="border border-foreground overflow-x-auto">
-      <table className="w-full font-mono text-xs sm:text-sm min-w-[400px]">
-        <thead>
-          <tr className="border-b border-foreground bg-foreground text-background">
-            <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold uppercase tracking-wide">Project</th>
-            <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold uppercase tracking-wide hidden sm:table-cell">
-              Description
-            </th>
-            <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold uppercase tracking-wide">Status</th>
-            <th className="px-3 sm:px-4 py-2 sm:py-3 text-right font-bold uppercase tracking-wide">Year</th>
-          </tr>
-        </thead>
-        <tbody>
-          {projects.map((project, index) => (
-            <tr
-              key={project.name}
-              className={[
-                index !== projects.length - 1 ? "border-b border-foreground" : "",
-                project.highlight ? "bg-foreground/5" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
+    <ul className="divide-y divide-border">
+      {projects.map((project) => (
+        <li key={project.name} className="flex items-start justify-between gap-6 py-4">
+          <div className="min-w-0 flex-1">
+            <Link
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-sm font-medium hover:text-muted-foreground transition-colors ${project.highlight ? "text-foreground" : ""}`}
             >
-              <td className="px-3 sm:px-4 py-2 sm:py-3 font-bold">
-                <Link
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline underline-offset-4"
-                >
-                  {project.name}
-                </Link>
-              </td>
-              <td
-                className={[
-                  "px-3 sm:px-4 py-2 sm:py-3 hidden sm:table-cell",
-                  project.highlight ? "text-foreground font-semibold" : "text-muted-foreground",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
-                {project.description}
-              </td>
-              <td className="px-3 sm:px-4 py-2 sm:py-3">
-                {project.links && project.links.length > 0 ? (
-                  <div className="flex flex-col items-start gap-1 text-xs uppercase">
-                    {project.links.map((link) => (
-                      <Link
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:underline underline-offset-4"
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <span
-                    className={`text-xs uppercase ${
-                      project.status === "Building" || project.status === "Active"
-                        ? "text-green-600"
-                        : project.status === "Open Source"
-                          ? "text-blue-600"
-                          : project.status === "Sold"
-                            ? "text-orange-600"
-                          : "text-muted-foreground"
-                    }`}
-                  >
-                    {project.status}
-                  </span>
-                )}
-              </td>
-              <td className="px-3 sm:px-4 py-2 sm:py-3 text-right text-muted-foreground">{project.year}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+              {project.name}
+            </Link>
+            <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{project.description}</p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0 pt-0.5">
+            <StatusPill status={project.status} links={project.links} />
+            <span className="text-xs text-muted-foreground tabular-nums">{project.year}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }

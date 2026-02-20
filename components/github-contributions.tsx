@@ -42,16 +42,16 @@ export function GithubContributions({ username }: { username: string }) {
 
   if (loading) {
     return (
-      <div className="border border-foreground p-4 sm:p-6">
-        <p className="font-mono text-xs sm:text-sm text-muted-foreground">Loading contributions...</p>
+      <div className="py-4">
+        <p className="text-xs text-muted-foreground">Loading contributions...</p>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="border border-foreground p-4 sm:p-6">
-        <p className="font-mono text-xs sm:text-sm text-muted-foreground">
+      <div className="py-4">
+        <p className="text-xs text-muted-foreground">
           Could not load contributions. Add GITHUB_TOKEN to environment variables.
         </p>
       </div>
@@ -63,17 +63,17 @@ export function GithubContributions({ username }: { username: string }) {
   const getLevelClass = (level: number) => {
     switch (level) {
       case 0:
-        return "bg-muted"
+        return "bg-zinc-100 dark:bg-zinc-800"
       case 1:
-        return "bg-foreground/20"
+        return "bg-emerald-200 dark:bg-emerald-900"
       case 2:
-        return "bg-foreground/40"
+        return "bg-emerald-300 dark:bg-emerald-700"
       case 3:
-        return "bg-foreground/60"
+        return "bg-emerald-400 dark:bg-emerald-500"
       case 4:
-        return "bg-foreground"
+        return "bg-emerald-500 dark:bg-emerald-400"
       default:
-        return "bg-muted"
+        return "bg-zinc-100 dark:bg-zinc-800"
     }
   }
 
@@ -81,29 +81,29 @@ export function GithubContributions({ username }: { username: string }) {
   const recentWeeks = data.weeks.slice(-30)
 
   return (
-    <div className="border border-foreground p-4 sm:p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-4">
-        <p className="font-mono text-xs sm:text-sm">
-          <span className="font-bold">{data.totalContributions.toLocaleString()}</span>{" "}
-          <span className="text-muted-foreground">contributions in the last year</span>
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">{data.totalContributions.toLocaleString()}</span>{" "}
+          contributions in the last year
         </p>
         <a
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-xs underline underline-offset-4 hover:text-muted-foreground"
+          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
         >
           @{username}
         </a>
       </div>
       <div className="overflow-x-auto">
-        <div className="flex gap-[2px] sm:gap-1">
+        <div className="flex gap-[3px]">
           {recentWeeks.map((week, weekIndex) => (
-            <div key={weekIndex} className="flex flex-col gap-[2px] sm:gap-1">
+            <div key={weekIndex} className="flex flex-col gap-[3px]">
               {week.days.map((day, dayIndex) => (
                 <div
                   key={dayIndex}
-                  className={`w-[10px] h-[10px] sm:w-[14px] sm:h-[14px] ${getLevelClass(day.level)}`}
+                  className={`w-[11px] h-[11px] rounded-sm ${getLevelClass(day.level)}`}
                   title={`${day.date}: ${day.count} contributions`}
                 />
               ))}
@@ -111,14 +111,14 @@ export function GithubContributions({ username }: { username: string }) {
           ))}
         </div>
       </div>
-      <div className="flex items-center justify-end gap-1 sm:gap-2 mt-4">
-        <span className="font-mono text-[10px] sm:text-xs text-muted-foreground">Less</span>
-        <div className="flex gap-[2px] sm:gap-1">
+      <div className="flex items-center justify-end gap-1.5 mt-3">
+        <span className="text-[10px] text-muted-foreground">Less</span>
+        <div className="flex gap-[3px]">
           {[0, 1, 2, 3, 4].map((level) => (
-            <div key={level} className={`w-[10px] h-[10px] sm:w-[14px] sm:h-[14px] ${getLevelClass(level)}`} />
+            <div key={level} className={`w-[11px] h-[11px] rounded-sm ${getLevelClass(level)}`} />
           ))}
         </div>
-        <span className="font-mono text-[10px] sm:text-xs text-muted-foreground">More</span>
+        <span className="text-[10px] text-muted-foreground">More</span>
       </div>
     </div>
   )
