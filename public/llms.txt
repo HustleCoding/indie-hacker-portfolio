@@ -6,13 +6,20 @@ Location: Iasi, Romania / Remote.
 Availability: Open for high-impact collaborations and indie-hacking ventures.
 
 ## Core Projects
+- AEOScan (aeoscan.net): AI visibility audits for client sites across ChatGPT, Claude, Gemini & Perplexity, with fixes and monitoring.
+- AgentFast (agentfast.dev): Production AI starter kit for Next.js with auth, billing, embeds, API/webhooks, logs and guardrails.
+- GitHubRoast (githubroast.app): AI roast of any GitHub profile plus a custom shareable meme.
 - Time Tracker: Local-first desktop time tracking with invoicing (Tauri + React). Open source.
+- TYMR Digital (tymr.digital): One timer, clean entries, beautiful invoices for freelancers.
 - Am I Raining: Weather dashboard app.
 - Paje.ai: AI-driven page optimization.
 - Deeproductivity: High-performance focus tools.
 - MarketRoute: GTM strategy automation.
-- UIforSaaS: Design systems for developers.
+- UIforSaaS: Design systems for developers. (Sold)
+- Nunta Maria & Florin (mariasiflorin.site): Private wedding planning site.
+- Web Dev Iași (webdev-iasi.com): Web development agency in Iași.
 - Louis Purple Iasi: Specialized retail digital transformation.
+- Complex Cristina (complexcristina.ro): Booking site for a mountain retreat in Durău & Bicaz.
 
 ## Technical Stack
 React, Next.js, TypeScript, Tailwind CSS, Supabase, PostgreSQL, OpenAI API, Codex, Claude Code, Cursor, V0, Tauri, Rust.

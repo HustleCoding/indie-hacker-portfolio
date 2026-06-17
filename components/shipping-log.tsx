@@ -2,6 +2,28 @@ import Link from "next/link"
 
 const projects = [
   {
+    name: "AEOScan",
+    url: "https://aeoscan.net",
+    description: "AI visibility audits for client sites — see what ChatGPT, Claude, Gemini & Perplexity say, then sell fixes & monitoring.",
+    status: "Active",
+    year: "2026",
+    highlight: true,
+  },
+  {
+    name: "AgentFast",
+    url: "https://www.agentfast.dev",
+    description: "Production AI starter kit for Next.js — auth, billing, embeds, API/webhooks, logs & guardrails already wired.",
+    status: "Active",
+    year: "2026",
+  },
+  {
+    name: "GitHubRoast",
+    url: "https://githubroast.app",
+    description: "Drop a GitHub username for a brutally honest AI roast plus a custom meme to share.",
+    status: "Active",
+    year: "2026",
+  },
+  {
     name: "Time Tracker",
     url: "https://www.trytimetracker.com/",
     links: [
@@ -63,9 +85,30 @@ const projects = [
     year: "2025",
   },
   {
+    name: "Nunta Maria & Florin",
+    url: "https://www.mariasiflorin.site",
+    description: "Private wedding planning site for the big day.",
+    status: "Active",
+    year: "2026",
+  },
+  {
+    name: "Web Dev Iași",
+    url: "https://www.webdev-iasi.com",
+    description: "Web development agency in Iași — sites that bring clients, shipped in three weeks.",
+    status: "Active",
+    year: "2025",
+  },
+  {
     name: "Louis Purple Iasi",
     url: "https://louispurpleiasi.com",
     description: "Specialized retail digital transformation",
+    status: "Active",
+    year: "2024",
+  },
+  {
+    name: "Complex Cristina",
+    url: "https://www.complexcristina.ro",
+    description: "Booking site for a mountain retreat in Durău & Bicaz — cazare, restaurant & spa.",
     status: "Active",
     year: "2024",
   },
