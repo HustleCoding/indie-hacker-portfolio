@@ -2,6 +2,21 @@ import Link from "next/link"
 
 const projects = [
   {
+    name: "AEOScan",
+    url: "https://aeoscan.net",
+    description: "AI visibility audits for client sites — see what ChatGPT, Claude, Gemini & Perplexity say, then sell fixes & monitoring.",
+    status: "Active",
+    year: "2026",
+    highlight: true,
+  },
+  {
+    name: "GitHubRoast",
+    url: "https://githubroast.app",
+    description: "Drop a GitHub username for a brutally honest AI roast plus a custom meme to share.",
+    status: "Active",
+    year: "2026",
+  },
+  {
     name: "Time Tracker",
     url: "https://www.trytimetracker.com/",
     links: [
@@ -27,24 +42,9 @@ const projects = [
     year: "2026",
   },
   {
-    name: "tuned.today",
-    url: "https://tuned.today",
-    description: "Work in progress",
-    status: "Active",
-    year: "2026",
-    highlight: true,
-  },
-  {
     name: "Paje.ai",
     url: "https://paje.ai",
     description: "AI-driven page optimization",
-    status: "Active",
-    year: "2025",
-  },
-  {
-    name: "Deeproductivity",
-    url: "https://deeproductivity.com",
-    description: "High-performance focus tools",
     status: "Active",
     year: "2025",
   },
@@ -66,6 +66,13 @@ const projects = [
     name: "Louis Purple Iasi",
     url: "https://louispurpleiasi.com",
     description: "Specialized retail digital transformation",
+    status: "Active",
+    year: "2024",
+  },
+  {
+    name: "Complex Cristina",
+    url: "https://www.complexcristina.ro",
+    description: "Booking site for a mountain retreat in Durău & Bicaz — cazare, restaurant & spa.",
     status: "Active",
     year: "2024",
   },
